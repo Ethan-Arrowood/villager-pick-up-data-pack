@@ -1,0 +1,20 @@
+{
+  "criteria": {
+    "sneak_click_villager": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": { "minecraft:flags": { "is_sneaking": true } }
+        },
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": { "minecraft:entity_type": "minecraft:villager" }
+        }
+      }
+    }
+  },
+  "rewards": { "function": "villager_pickup:pick_up" }
+}

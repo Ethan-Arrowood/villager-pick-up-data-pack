@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Sneak + right-click a villager with an empty hand to pick it up",
+    "min_format": 129,
+    "max_format": 129
+  }
+}

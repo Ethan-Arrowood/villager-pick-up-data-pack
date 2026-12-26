@@ -1,0 +1,2 @@
+execute if items entity @s weapon.mainhand minecraft:villager_spawn_egg[minecraft:custom_data~{villager_pickup:{egg:1b}},minecraft:entity_data] run item modify entity @s weapon.mainhand {type:"minecraft:set_components",components:{"!minecraft:entity_data":{}}}
+execute if items entity @s weapon.offhand minecraft:villager_spawn_egg[minecraft:custom_data~{villager_pickup:{egg:1b}},minecraft:entity_data] run item modify entity @s weapon.offhand {type:"minecraft:set_components",components:{"!minecraft:entity_data":{}}}
