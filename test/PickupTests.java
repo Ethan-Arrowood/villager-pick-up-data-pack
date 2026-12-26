@@ -11,6 +11,7 @@ import net.minecraft.resources.*;
 import net.minecraft.server.level.*;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.item.*;
@@ -120,13 +121,16 @@ public class PickupTests {
     static void workstation(Ctx c) {
         BlockPos job = c.at(3);
         c.cmd("setblock " + c.s(job) + " minecraft:lectern");
-        for (Direction d : new Direction[] { Direction.NORTH, Direction.SOUTH }) c.cmd("setblock " + c.s(c.at(2).relative(d)) + " minecraft:glass");
-        c.cmd("setblock " + c.s(c.at(1)) + " minecraft:glass"); // keep it from wandering off
-        c.cmd("time set 2000");
-        Villager v = c.villager(2, "VillagerData:{profession:'minecraft:none',level:1,type:'minecraft:plains'}");
-        c.seq.thenWaitUntil(() -> { if (!c.nbt(v).toString().contains("librarian")) c.h.fail("waiting for a job"); });
-        c.then(1, () -> { c.check(!c.free(job), "lectern claimed"); c.click(v, true);
-            c.check(c.holdsEgg(), "picked up"); c.check(c.free(job), "lectern freed"); });
+        Villager v = c.villager(2, "NoAI:1b," + RICH);
+        c.then(2, () -> {
+            // Claim the lectern directly. The villager's own job search is random and slow.
+            c.level.getPoiManager().take(t -> true, (t, b) -> b.equals(job), job, 1);
+            v.getBrain().setMemory(MemoryModuleType.JOB_SITE, GlobalPos.of(c.level.dimension(), job));
+            c.check(!c.free(job), "lectern claimed");
+            c.click(v, true);
+            c.check(c.holdsEgg(), "picked up");
+            c.check(c.free(job), "lectern freed");
+        });
         c.done();
     }
 
