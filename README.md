@@ -13,7 +13,7 @@ The egg keeps the villager's profession, level, trades, XP, biome look, name, he
 
 ## Install
 
-1. Run `./build.sh` to create `villager-pick-up.zip`.
+1. Download `villager-pick-up.zip` from the [latest release](https://github.com/Ethan-Arrowood/villager-pick-up-data-pack/releases/latest).
 2. Put the zip in the world's `datapacks` folder: `saves/<world>/datapacks/` in single-player, or `world/datapacks/` on a server.
 3. Run `/reload`, or reopen the world.
 
@@ -30,3 +30,18 @@ Only the server or world owner needs the pack.
 ## Test
 
 `test/run.sh` runs the pack in Minecraft's own game test server with a simulated player. It uses the 26.4.1 files installed by the official launcher, with paths for macOS on Apple silicon. Set `MC_DIR` and `JAVA_BIN` for other setups.
+
+## Release
+
+1. Run `test/run.sh`. The tests need a local copy of Minecraft, so GitHub Actions doesn't run them.
+2. Publish a GitHub release with a new tag, titled like `v1.0.0 — Minecraft 26.4.1`:
+
+   ```bash
+   gh release create v1.0.0 --title "v1.0.0 — Minecraft 26.4.1" --generate-notes
+   ```
+
+The [release workflow](.github/workflows/release.yml) builds `villager-pick-up.zip` and attaches it to the release. To build it locally, run `./build.sh`.
+
+## License
+
+[MIT](LICENSE)
