@@ -3,4 +3,4 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 rm -f villager-pick-up.zip
-zip -qrX villager-pick-up.zip pack.mcmeta data -x '*.DS_Store'
+zip -qrX villager-pick-up.zip pack.mcmeta data LICENSE -x '*.DS_Store'
